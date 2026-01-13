@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Lewis &amp; Clark Expedition</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lewis & Clark Expedition - Corps of Discovery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #f4e9d8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #2c1810;
+            color: #f4e9d8;
+            padding: 40px;
+            border-radius: 12px;
+            border: 4px solid #8b6f47;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #d4af37;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #d4af37;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            font-size: 1.3em;
+            text-align: center;
+            line-height: 1.8;
+            margin: 30px 0;
+        }
+
+        .mission-box {
+            background-color: #8b6f47;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .mission-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3em;
+            margin: 15px 0;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .btn {
+            background-color: #d4af37;
+            color: #2c1810;
+            padding: 20px 60px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: #f4e9d8;
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            background-color: #666;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .resources-bar {
+            background-color: #2c1810;
+            color: #f4e9d8;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #8b6f47;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .resource {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .supplies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .supply-card {
+            background-color: #8b6f47;
+            padding: 25px;
+            border: 2px solid #8b6f47;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .supply-card:hover:not(.disabled) {
+            border-color: #d4af37;
+            transform: scale(1.05);
+        }
+
+        .supply-card.selected {
+            background-color: #d4af37;
+            color: #2c1810;
+            border-color: #f4e9d8;
+        }
+
+        .supply-card.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .supply-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .scenario-emoji {
+            font-size: 5em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .scenario-date {
+            color: #d4af37;
+            font-size: 1.3em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .scenario-description {
+            font-size: 1.2em;
+            text-align: center;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .choices {
+            margin: 30px 0;
+        }
+
+        .choice-btn {
+            width: 100%;
+            background-color: #8b6f47;
+            color: #f4e9d8;
+            padding: 25px;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            background-color: #d4af37;
+            color: #2c1810;
+            transform: scale(1.02);
+        }
+
+        .choice-btn:disabled {
+            background-color: #555;
+            color: #888;
+            cursor: not-allowed;
+            border-color: #555;
+        }
+
+        .message-box {
+            background-color: #8b6f47;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .dice-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .dice {
+            font-size: 4em;
+            margin: 10px;
+            display: inline-block;
+            animation: roll 1s ease-out;
+        }
+
+        @keyframes roll {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .dice-total {
+            font-size: 2em;
+            font-weight: bold;
+            color: #d4af37;
+            margin-top: 20px;
+        }
+
+        .supplies-reference {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #8b6f47;
+        }
+
+        .supplies-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .supply-tag {
+            background-color: #8b6f47;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .log-entry {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #2c1810;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .log-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .log-success {
+            color: #90EE90;
+        }
+
+        .log-failure {
+            color: #FFB6C6;
+        }
+
+        .reflection-list {
+            list-style-position: inside;
+            margin-left: 20px;
+        }
+
+        .reflection-list li {
+            margin: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .progress {
+            text-align: center;
+            font-size: 1em;
+            color: #d4af37;
+        }
+
+        .final-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .result-card {
+            background-color: #8b6f47;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+
+        .log-container {
+            background-color: #8b6f47;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            .supplies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .final-results {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="app"></div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            screen: 'intro',
+            gold: 5,
+            hearts: 5,
+            supplies: [],
+            currentScenario: 0,
+            diceRolls: [],
+            message: '',
+            log: [],
+            gameOverReason: null,
+            quizPassed: false,
+            quizMode: false,
+            quizAnswers: [],
+            quizMessage: ''
+        };
+
+        // Supplies Data
+        const SUPPLIES = [
+            { id: 'blankets', name: 'Blankets/Sleeping Cot', icon: '🛏️' },
+            { id: 'compass', name: 'Compasses & Telescopes', icon: '🧭' },
+            { id: 'fire', name: 'Firemaking Tools', icon: '🔥' },
+            { id: 'fishing', name: 'Fishing Equipment', icon: '🎣' },
+            { id: 'medicine', name: 'Medicine', icon: '💊' },
+            { id: 'books', name: 'Books & Maps', icon: '📚' },
+            { id: 'beads', name: 'Beads', icon: '📿' },
+            { id: 'mirrors', name: 'Mirrors', icon: '🪞' }
+        ];
+
+        // Scenarios Data
+        const SCENARIOS = [
+            // Info slide - Louisiana Purchase - WHY This Expedition Happened
+            {
+                date: "APRIL 30, 1803",
+                title: "The Louisiana Purchase - Why This Expedition Exists",
+                description: "President Jefferson just doubled the size of the United States. Now he needs to know what he bought.",
+                emoji: "🗺️",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;"><strong>In 1803, President Thomas Jefferson purchased 828,000 square miles from France for $15 million.</strong> This was the Louisiana Purchase - it DOUBLED the size of the United States overnight.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">Jefferson's Problem:</h3>
+                        <p style="line-height: 1.8;">Nobody knew what was out there! Was there a water route to the Pacific Ocean? What resources existed? Which Native American tribes lived there? The land was a complete mystery to Americans.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">The Mission:</h3>
+                        <p style="line-height: 1.8;">Jefferson hired his personal secretary, Meriwether Lewis, and frontiersman William Clark to lead the <strong>Corps of Discovery</strong>. Their goals:</p>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li>Find a water route to the Pacific Ocean (the "Northwest Passage")</li>
+                            <li>Map the territory and document plants/animals</li>
+                            <li>Establish trade with Native American tribes</li>
+                            <li>Claim the land for the United States</li>
+                        </ul>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>💰 Amazing Deal:</strong> At about 4 cents per acre, the Louisiana Purchase is considered one of the greatest real estate deals in history. It gave America control of the Mississippi River and access to western expansion.
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "What was President Jefferson's MAIN problem after the Louisiana Purchase?",
+                            options: [
+                                "He paid too much money",
+                                "France wanted the land back",
+                                "Nobody knew what was in the territory he bought",
+                                "The land was worthless"
+                            ],
+                            correct: 2,
+                            explanation: "Jefferson's main problem was that NOBODY KNEW what was in the 828,000 square miles he just purchased! He needed the Lewis & Clark expedition to explore and map this mysterious territory."
+                        },
+                        {
+                            question: "How much did the United States pay for the Louisiana Purchase?",
+                            options: [
+                                "$15 million (about 4 cents per acre)",
+                                "$100 million (about 27 cents per acre)",
+                                "$1 million (less than 1 cent per acre)",
+                                "Nothing - it was a gift from Napoleon"
+                            ],
+                            correct: 0,
+                            explanation: "The Louisiana Purchase cost $15 million for 828,000 square miles - that's only about 4 cents per acre! It's considered one of the greatest real estate deals in history."
+                        },
+                        {
+                            question: "What was ONE of the expedition's main goals?",
+                            options: [
+                                "To start a war with Native Americans",
+                                "To find gold and silver",
+                                "To find the Northwest Passage",
+                                "To build cities"
+                            ],
+                            correct: 2,
+                            explanation: "A major goal was to find a water route (Northwest Passage) to the Pacific Ocean. They hoped for an easy way to cross the continent by water for trade."
+                        }
+                    ]
+                }
+            },
+            {
+                date: "AUGUST 3, 1804",
+                title: "First Encounter with Natives",
+                description: "You encounter your first group of Natives, Oto and Missouri chiefs near present-day Council Bluffs, Iowa.",
+                emoji: "🏕️",
+                didYouKnow: "Lewis and Clark met with over 50 Native American tribes during their journey. Gift-giving and diplomacy were crucial to their survival.",
+                choices: [
+                    {
+                        text: "Draw your weapons to show your strength",
+                        action: (state) => {
+                            state.hearts -= 2;
+                            return {
+                                message: "What were you thinking!? Natives perceive this as a threat. One shoots and kills one of your members. (-2 hearts)",
+                                success: false
+                            };
+                        }
+                    },
+                    {
+                        text: "Walk into their camp with hands up",
+                        action: (state) => {
+                            let msg = "This shows you are submitting to their power and are ready to trade. No damage!";
+                            if (state.supplies.includes('beads') || state.supplies.includes('mirrors')) {
+                                state.gold += 1;
+                                msg = "This shows you are submitting to their power. You traded beads/mirrors for valuable goods! (+1 gold)";
+                            }
+                            return { message: msg, success: true };
+                        }
+                    }
+                ]
+            },
+            {
+                date: "NOVEMBER 4, 1804",
+                title: "Hiring an Interpreter",
+                description: "Your party runs into Toussaint Charbonneau, an important French-Canadian trapper. Should you hire him as an interpreter?",
+                emoji: "🤝",
+                didYouKnow: "Charbonneau's wife, Sacagawea, would become one of the most famous members of the expedition. She was only about 16 years old and pregnant when they joined.",
+                choices: [
+                    {
+                        text: "Hire him (Roll 1 die to see cost)",
+                        needsDice: 1,
+                        action: (state, roll) => {
+                            if (roll <= 2) {
+                                state.gold -= 2;
+                                return { message: `You rolled ${roll}. You owe him 2 gold blocks. (-2 gold)`, success: true };
+                            } else if (roll <= 4) {
+                                state.gold -= 1;
+                                return { message: `You rolled ${roll}. You owe him 1 gold block. (-1 gold)`, success: true };
+                            } else {
+                                return { message: `🎉 You rolled ${roll}! LUCKY! He graciously decides to help for free! (No cost!)`, success: true };
+                            }
+                        }
+                    },
+                    {
+                        text: "Don't hire him",
+                        action: (state) => {
+                            state.hearts -= 1;
+                            state.gold -= 2;
+                            return {
+                                message: "You had a skirmish with a local tribe and had to return for his services anyway. (-1 heart and -2 gold)",
+                                success: false
+                            };
+                        }
+                    }
+                ]
+            },
+            // Info slide - Winter at Fort Mandan
+            {
+                date: "THROUGHOUT THE JOURNEY",
+                title: "York - An American Hero Denied Freedom",
+                description: "York was the first African American to cross the continent to the Pacific. But he was enslaved.",
+                emoji: "⛓️",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;"><strong>York was William Clark's enslaved servant.</strong> He was forced to come on this dangerous journey. Yet he became one of the expedition's most valuable members.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">York's Contributions:</h3>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li><strong>Hunting & Fishing:</strong> Helped feed the expedition</li>
+                            <li><strong>Diplomacy:</strong> Many Native tribes had never seen a Black person - his presence sparked curiosity and peaceful meetings</li>
+                            <li><strong>Hard Labor:</strong> Carried supplies, built forts, and endured every hardship</li>
+                            <li><strong>Bravery:</strong> Faced the same dangers as everyone else</li>
+                        </ul>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">The Injustice:</h3>
+                        <p style="line-height: 1.8;">York risked his life for America. He helped explore and claim vast territories. Native tribes respected him. Yet when the expedition ended, <strong>Clark refused to free him.</strong></p>
+                        <p style="line-height: 1.8;">While Lewis and Clark became national heroes and received land and money, York remained enslaved. He begged Clark for freedom or to be reunited with his wife (who was also enslaved). Clark refused for years.</p>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>⚖️ Historical Truth:</strong> York was eventually freed around 1816 - more than 10 years after the expedition ended. This shows the brutal reality: even American heroes who were Black could not escape slavery's chains. The expedition's success was built partly on York's enslaved labor.
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "What happened to York after the successful expedition?",
+                            options: [
+                                "He was immediately freed and became famous",
+                                "He received land and money like Lewis and Clark",
+                                "Clark refused to free him for many years despite his contributions",
+                                "He was voted into Congress"
+                            ],
+                            correct: 2,
+                            explanation: "Despite York's crucial contributions, William Clark REFUSED to free him for many years. While Lewis and Clark became heroes and received land and money, York remained enslaved."
+                        },
+                        {
+                            question: "What did York contribute to the expedition's success?",
+                            options: [
+                                "Nothing - he just followed orders",
+                                "Hunting, fishing, diplomacy, and hard labor",
+                                "Only cooking meals",
+                                "He stayed at the fort"
+                            ],
+                            correct: 1,
+                            explanation: "York made crucial contributions: he hunted and fished to feed the expedition, helped with diplomacy with Native tribes, and endured every hardship and danger alongside the others."
+                        },
+                        {
+                            question: "When was York finally freed?",
+                            options: [
+                                "Immediately after the expedition in 1806",
+                                "Around 1816 - more than 10 years later",
+                                "Never - he remained enslaved his whole life",
+                                "The year before the expedition started"
+                            ],
+                            correct: 1,
+                            explanation: "York was eventually freed around 1816 - more than 10 YEARS after the expedition ended. Even after proving himself as an American hero, he could not escape slavery's chains for over a decade."
+                        }
+                    ]
+                }
+            },
+            {
+                date: "AUGUST 20, 1804",
+                title: "Sergeant Floyd's Illness",
+                description: "Sergeant Charles Floyd has immense pain in his side. What should you do?",
+                emoji: "🤒",
+                didYouKnow: "Charles Floyd was the only member of the expedition to die during the entire journey. He likely died from a ruptured appendix - something impossible to treat in 1804.",
+                choices: [
+                    {
+                        text: "Give him medicine",
+                        requiresSupply: 'medicine',
+                        action: (state) => {
+                            state.hearts -= 1;
+                            return {
+                                message: "The medicine causes an allergic reaction. He dies faster. (-1 heart)",
+                                success: false
+                            };
+                        }
+                    },
+                    {
+                        text: "Find a doctor or medicine man",
+                        action: (state) => {
+                            state.gold -= 1;
+                            return {
+                                message: "You waste time and resources searching. (-1 gold)",
+                                success: false
+                            };
+                        }
+                    },
+                    {
+                        text: "Have him rest and not work",
+                        action: (state) => {
+                            return {
+                                message: "Best option. He becomes the first casualty (burst appendix), but you don't waste resources. No damage.",
+                                success: true
+                            };
+                        }
+                    }
+                ]
+            },
+            {
+                date: "WINTER 1805-1806",
+                title: "Fort Clatsop Winter",
+                description: "You set up winter camp. Clark's diary: 'a very cold morning. The temperature stood at 43 degrees below 0.'",
+                emoji: "❄️",
+                didYouKnow: "The expedition spent 146 days at Fort Clatsop. It rained all but 12 days! Everyone's clothes rotted from constant moisture.",
+                choices: [
+                    {
+                        text: "Use firemaking supplies",
+                        requiresSupply: 'fire',
+                        action: (state) => {
+                            return {
+                                message: "You stay warm through the winter. No damage!",
+                                success: true
+                            };
+                        }
+                    },
+                    {
+                        text: "Try to survive without fire",
+                        action: (state) => {
+                            if (state.supplies.includes('blankets')) {
+                                state.hearts -= 1;
+                                return {
+                                    message: "People die from hypothermia. At least you had blankets for some warmth. (-1 heart)",
+                                    success: false
+                                };
+                            }
+                            state.hearts -= 2;
+                            return {
+                                message: "Many die from hypothermia without fire or blankets. (-2 hearts)",
+                                success: false
+                            };
+                        }
+                    }
+                ]
+            },
+            {
+                date: "FEBRUARY 11, 1805",
+                title: "Sacagawea's Baby",
+                description: "Sacagawea gives birth to a son, Jean Baptiste (nicknamed Pompy by Clark).",
+                emoji: "👶",
+                didYouKnow: "Sacagawea carried her baby on her back for thousands of miles! Jean Baptiste later met Prince Paul of Württemberg and traveled to Europe.",
+                choices: [
+                    {
+                        text: "Keep her at the back for protection",
+                        action: (state) => {
+                            state.hearts -= 2;
+                            return {
+                                message: "You need Sacagawea at the front to translate! Without her, you get in many skirmishes. (-2 hearts)",
+                                success: false
+                            };
+                        }
+                    },
+                    {
+                        text: "Allow them to travel at the head",
+                        action: (state) => {
+                            return {
+                                message: "Excellent! Natives won't attack when they see a woman with a baby. This protects you. No damage!",
+                                success: true
+                            };
+                        }
+                    }
+                ]
+            },
+            // Info slide - Sacagawea's Importance
+            {
+                date: "SPRING 1805",
+                title: "Why Sacagawea Was Essential",
+                description: "Learn about one of the most important members of your expedition.",
+                emoji: "🌟",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;">Sacagawea, a Shoshone woman, proved invaluable to the expedition's success in ways Lewis and Clark never expected.</p>
+                        
+                        <!-- Example image - Replace with your own! See HOW_TO_ADD_IMAGES.md -->
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="max-width: 400px; margin: 0 auto; padding: 20px; background: #8b6f47; border-radius: 12px; border: 4px solid #d4af37;">
+                                <p style="font-size: 3em; margin: 0;">🪶</p>
+                                <p style="margin: 10px 0 0 0; font-size: 0.9em;">Add your own image here!<br>See HOW_TO_ADD_IMAGES.md for instructions</p>
+                            </div>
+                        </div>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">Her Contributions:</h3>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li><strong>Symbol of Peace:</strong> Native tribes knew a war party would never bring a woman and baby</li>
+                            <li><strong>Translator:</strong> She spoke Shoshone, which was crucial when you needed horses from her people</li>
+                            <li><strong>Guide:</strong> She recognized landmarks and helped navigate</li>
+                            <li><strong>Survival Skills:</strong> She knew which plants were edible and could make moccasins and clothes</li>
+                            <li><strong>Rescue:</strong> When a boat capsized, she saved important journals and supplies</li>
+                        </ul>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>📖 Historical Fact:</strong> Despite her crucial role, Sacagawea was not paid for her service (only her husband was). She died in her 20s, around 1812. Today, she has more statues than any other American woman!
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "Who was paid for the expedition?",
+                            options: [
+                                "Both Sacagawea and her husband",
+                                "Only Sacagawea",
+                                "Only her husband Charbonneau",
+                                "Neither of them"
+                            ],
+                            correct: 2,
+                            explanation: "Despite her crucial contributions, Sacagawea was NOT paid - only her husband Charbonneau received payment. This shows how women's contributions were often overlooked in history."
+                        },
+                        {
+                            question: "Why was Sacagawea essential to the expedition's success?",
+                            options: [
+                                "She cooked all the meals",
+                                "She was a translator, guide, and peace symbol",
+                                "She carried all the supplies",
+                                "She wrote the journals"
+                            ],
+                            correct: 1,
+                            explanation: "Sacagawea was a translator (spoke Shoshone), guide (recognized landmarks), and her presence with a baby signaled peaceful intentions to Native tribes. She was absolutely essential."
+                        }
+                    ]
+                }
+            },
+            {
+                date: "APRIL 29, 1805",
+                title: "The Grizzly Bear",
+                description: "Lewis wrote: 'The beast must have been at least 600 pounds, extremely hard to kill.' You encounter a grizzly bear!",
+                emoji: "🐻",
+                didYouKnow: "The Corps had never seen grizzly bears before! They shot one bear EIGHT times before it died. Lewis wrote that grizzlies were 'the most tremendous animal.'",
+                choices: [
+                    {
+                        text: "Charge it screaming and waving weapons",
+                        action: (state) => {
+                            state.hearts -= 2;
+                            return {
+                                message: "The bear perceives this as a threat and attacks! (-2 hearts)",
+                                success: false
+                            };
+                        }
+                    },
+                    {
+                        text: "Don't make eye contact, slowly walk away",
+                        action: (state) => {
+                            return {
+                                message: "This is the best option! You don't threaten the bear. No damage.",
+                                success: true
+                            };
+                        }
+                    },
+                    {
+                        text: "Shoot it with guns",
+                        action: (state) => {
+                            state.hearts -= 1;
+                            state.gold -= 2;
+                            return {
+                                message: "It takes many bullets and you barely escape. (-2 gold and -1 heart)",
+                                success: false
+                            };
+                        }
+                    }
+                ]
+            },
+            // Info slide - The Great Falls
+            {
+                date: "THROUGHOUT THE JOURNEY",
+                title: "Scientific Discoveries That Changed America",
+                description: "This wasn't just exploration - it was the greatest scientific expedition in American history.",
+                emoji: "🔬",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;"><strong>Lewis and Clark were more than explorers - they were scientists.</strong> Jefferson trained Lewis personally in botany, zoology, astronomy, and medicine before the journey.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">What They Discovered:</h3>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li><strong>178 NEW plant species</strong> - Including prairie sagebrush, wild flax, and bitterroot</li>
+                            <li><strong>122 NEW animal species</strong> - Including grizzly bears, prairie dogs, and pronghorn antelope</li>
+                            <li><strong>140 maps</strong> - The first accurate maps of western North America</li>
+                            <li><strong>Detailed journals</strong> - Thousands of pages describing geography, weather, and Native cultures</li>
+                        </ul>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">What They DIDN'T Find:</h3>
+                        <p style="line-height: 1.8;">Jefferson hoped for a <strong>Northwest Passage</strong> - an easy water route across the continent. Lewis and Clark proved it <strong>DOES NOT EXIST.</strong> The Rocky Mountains are far too massive. This was disappointing but crucial information.</p>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>📚 Lasting Impact:</strong> Their scientific discoveries filled museums and textbooks. Many plants and animals still bear their names today. This was the birth of American natural science - showing the West was rich in resources worth claiming.
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "What did Lewis and Clark prove DOES NOT EXIST?",
+                            options: [
+                                "Grizzly bears in the west",
+                                "Native American tribes",
+                                "An easy water route across the continent (Northwest Passage)",
+                                "The Pacific Ocean"
+                            ],
+                            correct: 2,
+                            explanation: "Lewis and Clark proved the Northwest Passage (an easy water route across the continent) DOES NOT EXIST. The Rocky Mountains are far too massive to cross by water."
+                        },
+                        {
+                            question: "How many NEW species did the expedition discover?",
+                            options: [
+                                "About 50 total",
+                                "178 plants and 122 animals (300 total)",
+                                "Only 10 total",
+                                "None - they already knew all the species"
+                            ],
+                            correct: 1,
+                            explanation: "The expedition discovered 300 NEW species - 178 plants and 122 animals! This was a massive contribution to American science and showed the West's rich biodiversity."
+                        },
+                        {
+                            question: "How many maps did they create of the West?",
+                            options: [
+                                "None",
+                                "5 maps",
+                                "140 maps",
+                                "1,000 maps"
+                            ],
+                            correct: 2,
+                            explanation: "They created 140 maps - the first accurate maps of western North America. These maps were essential for future American settlement and exploration."
+                        }
+                    ]
+                }
+            },
+            {
+                date: "JULY 3, 1806",
+                title: "Reuniting the Party",
+                description: "You divided to explore more territory. Now you must reunite using your compass!",
+                emoji: "🧭",
+                didYouKnow: "Lewis's group had a violent encounter with Blackfeet warriors. In the only battle of the expedition, two Blackfeet men were killed. This is one reason why the Blackfeet nation remained hostile to American settlers.",
+                choices: [
+                    {
+                        text: "Use your compass (Roll 2 dice)",
+                        requiresSupply: 'compass',
+                        needsDice: 2,
+                        action: (state, roll) => {
+                            const hasBooks = state.supplies.includes('books');
+                            if (roll >= 10) {
+                                state.gold -= 2;
+                                return {
+                                    message: `You rolled ${roll} (East). You got lost and wasted supplies. ${hasBooks ? 'Lucky you have books/maps!' : ''} (-2 gold)`,
+                                    success: false
+                                };
+                            } else if (roll >= 7) {
+                                state.hearts -= 2;
+                                return {
+                                    message: `You rolled ${roll} (South). You entered hostile Blackfeet territory. (-2 hearts)`,
+                                    success: false
+                                };
+                            } else {
+                                return {
+                                    message: `You rolled ${roll} (West). Sacagawea recognized landmarks! No damage.`,
+                                    success: true
+                                };
+                            }
+                        }
+                    },
+                    {
+                        text: "Buy a compass (costs 1 gold)",
+                        action: (state) => {
+                            state.gold -= 1;
+                            state.supplies.push('compass');
+                            return {
+                                message: "You bought a compass from a local outpost. Now you can use it!",
+                                success: true
+                            };
+                        }
+                    }
+                ]
+            },
+            {
+                date: "JUNE 17, 1805",
+                title: "The Cutthroat Trout",
+                description: "At the Great Falls, you see a strange new fish - a major discovery for science!",
+                emoji: "🐟",
+                didYouKnow: "The expedition discovered 178 new plants and 122 new animals! They sent specimens back to President Jefferson, including prairie dogs, which no one in the East had ever seen.",
+                choices: [
+                    {
+                        text: "Try to catch it with fishing equipment (Roll 1 die)",
+                        requiresSupply: 'fishing',
+                        needsDice: 1,
+                        action: (state, roll) => {
+                            if (roll <= 2) {
+                                state.hearts += 1;
+                                return {
+                                    message: `You rolled ${roll}. You caught the cutthroat trout! (+1 heart from food)`,
+                                    success: true
+                                };
+                            } else if (roll <= 4) {
+                                return {
+                                    message: `You rolled ${roll}. The fish weren't biting. No damage.`,
+                                    success: true
+                                };
+                            } else {
+                                state.hearts += 1;
+                                state.gold += 1;
+                                return {
+                                    message: `🎉 You rolled ${roll}! You caught many fish! (+1 heart and +1 gold!)`,
+                                    success: true
+                                };
+                            }
+                        }
+                    },
+                    {
+                        text: "Buy fishing supplies (1 gold) and try",
+                        action: (state) => {
+                            state.gold -= 1;
+                            state.supplies.push('fishing');
+                            return {
+                                message: "You bought fishing supplies. Now you can try to catch fish!",
+                                success: true
+                            };
+                        }
+                    },
+                    {
+                        text: "Skip fishing",
+                        action: (state) => {
+                            return {
+                                message: "You continue on without trying to catch the fish.",
+                                success: true
+                            };
+                        }
+                    }
+                ]
+            },
+            {
+                date: "JUNE 18, 1805",
+                title: "The Shortcut",
+                description: "You're about to start an 18-mile portage around Great Falls. A scout found a shortcut!",
+                emoji: "⛰️",
+                didYouKnow: "The men improvised crude wooden wheels from cottonwood trees to help drag the boats. These were some of the first wheeled vehicles in this part of North America!",
+                choices: [
+                    {
+                        text: "Trust the scout and take the shortcut",
+                        action: (state) => {
+                            return {
+                                message: "Nice job trusting your group! You saved 53 days of hiking. No damage.",
+                                success: true
+                            };
+                        }
+                    },
+                    {
+                        text: "Take the long way (18 miles)",
+                        action: (state) => {
+                            state.gold -= 2;
+                            return {
+                                message: "You wasted time and supplies going the long way. (-2 gold)",
+                                success: false
+                            };
+                        }
+                    }
+                ]
+            },
+            // Info slide - The Rocky Mountains
+            {
+                date: "THROUGHOUT THE JOURNEY",
+                title: "The Impact on Native Americans",
+                description: "The expedition opened the West - with devastating consequences for those who already lived there.",
+                emoji: "🪶",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;"><strong>Native Americans saved the Lewis & Clark expedition multiple times.</strong> The Mandan, Shoshone, Nez Perce, and other tribes provided food, horses, guides, and shelter. Without their help, the expedition would have died in the wilderness.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">How Native Americans Helped:</h3>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li><strong>Mandan people:</strong> Sheltered the expedition through brutal winter, shared food and knowledge</li>
+                            <li><strong>Sacagawea's Shoshone tribe:</strong> Provided horses essential for crossing the Rocky Mountains</li>
+                            <li><strong>Nez Perce people:</strong> Fed the starving expedition and provided canoes</li>
+                            <li><strong>Many other tribes:</strong> Traded, guided, and allowed safe passage through their lands</li>
+                        </ul>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">The Tragic Consequences:</h3>
+                        <p style="line-height: 1.8;">The expedition's success led to American expansion west - what was called <strong>"Manifest Destiny."</strong> But this was devastating for Native peoples:</p>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li>American settlers poured into Native lands</li>
+                            <li>The U.S. government forced tribes off their ancestral territories</li>
+                            <li>Diseases brought by Americans killed thousands of Native people</li>
+                            <li>Wars and massacres destroyed Native communities</li>
+                            <li>Entire ways of life were destroyed</li>
+                        </ul>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>⚠️ Historical Truth:</strong> The very tribes that saved Lewis & Clark - the Mandan, Shoshone, and Nez Perce - later lost their lands and were forced onto reservations. The expedition that they helped make possible became the beginning of their destruction. This is one of the great tragedies of American history.
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "What happened to the Native American tribes who SAVED the expedition?",
+                            options: [
+                                "They were rewarded with land and money",
+                                "They became American citizens with full rights",
+                                "They lost their lands and were forced onto reservations",
+                                "Nothing changed for them"
+                            ],
+                            correct: 2,
+                            explanation: "Tragically, the very tribes who SAVED the expedition - the Mandan, Shoshone, and Nez Perce - later LOST their lands and were forced onto reservations. The expedition they helped succeed became the beginning of American expansion that destroyed their way of life."
+                        },
+                        {
+                            question: "How did Native Americans help the expedition survive?",
+                            options: [
+                                "They didn't help at all",
+                                "They only traded with them once",
+                                "They provided food, horses, guides, and shelter multiple times",
+                                "They gave them money"
+                            ],
+                            correct: 2,
+                            explanation: "Native Americans SAVED the expedition multiple times! The Mandan sheltered them through brutal winter, Shoshone provided essential horses, and the Nez Perce fed them when they were starving. Without Native help, the expedition would have died."
+                        },
+                        {
+                            question: "What does 'Manifest Destiny' mean?",
+                            options: [
+                                "A peaceful agreement with Native tribes",
+                                "The belief that America was destined to expand from coast to coast",
+                                "A Native American religious ceremony",
+                                "The name of a ship"
+                            ],
+                            correct: 1,
+                            explanation: "Manifest Destiny was the belief that America was destined to expand from coast to coast. The Lewis & Clark Expedition helped launch this movement, which had devastating consequences for Native peoples."
+                        }
+                    ]
+                }
+            },
+            {
+                date: "AUGUST 22, 1805",
+                title: "Starvation at Bitterroot Mountains",
+                description: "An explorer wrote: 'Game is scarce. If we don't find food soon, people will die.'",
+                emoji: "🏔️",
+                didYouKnow: "The Nez Perce people saved the starving expedition. Chief Twisted Hair provided food and canoes. The Nez Perce later protected the Corps' horses for months while they continued west.",
+                choices: [
+                    {
+                        text: "Hunt for food (Roll 2 dice)",
+                        needsDice: 2,
+                        action: (state, roll) => {
+                            if (roll >= 10) {
+                                state.hearts += 1;
+                                state.gold += 1;
+                                return {
+                                    message: `🎉 You rolled ${roll}. You're a pro hunter! Killed more than enough. (+1 heart and +1 gold!)`,
+                                    success: true
+                                };
+                            } else if (roll >= 7) {
+                                state.hearts += 1;
+                                return {
+                                    message: `You rolled ${roll}. You barely killed enough to survive. (+1 heart)`,
+                                    success: true
+                                };
+                            } else {
+                                state.hearts -= 2;
+                                return {
+                                    message: `You rolled ${roll}. You got nothing. Many died from starvation. (-2 hearts)`,
+                                    success: false
+                                };
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                date: "NOVEMBER 7, 1805",
+                title: "The Pacific Ocean!",
+                description: "Clark writes: 'Great joy in camp!' But the sky is dark and ocean choppy. You need to return home.",
+                emoji: "🌊",
+                didYouKnow: "When they finally saw the Pacific, Clark famously wrote 'Ocian in view! O! the joy!' Actually, they were still 20 miles away and seeing the Columbia River estuary. But the joy was real!",
+                choices: [
+                    {
+                        text: "Set up camp and wait (Roll 1 die)",
+                        needsDice: 1,
+                        action: (state, roll) => {
+                            if (roll >= 4) {
+                                state.gold -= 1;
+                                return {
+                                    message: `You rolled ${roll}. You avoided a storm but wasted supplies. (-1 gold)`,
+                                    success: true
+                                };
+                            }
+                            return {
+                                message: `🎉 You rolled ${roll}. You avoided a storm and didn't waste supplies! No damage!`,
+                                success: true
+                            };
+                        }
+                    },
+                    {
+                        text: "Set sail despite the weather",
+                        action: (state) => {
+                            state.hearts -= 1;
+                            state.gold -= 1;
+                            return {
+                                message: "Your ship barely made it. A crew member was lost at sea. (-1 heart and -1 gold)",
+                                success: false
+                            };
+                        }
+                    }
+                ]
+            },
+            // Final info slide - The Legacy
+            {
+                date: "SEPTEMBER 23, 1806",
+                title: "How This Expedition Changed America Forever",
+                description: "They traveled 8,000 miles and opened the West - changing the course of American history.",
+                emoji: "🇺🇸",
+                isInfo: true,
+                infoContent: `
+                    <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                        <p style="line-height: 1.8; font-size: 1.1em;">On September 23, 1806, the expedition returned to St. Louis. Most people had given them up for dead. But they had accomplished something extraordinary.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">What They Accomplished:</h3>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li>Traveled <strong>8,000 miles</strong> across completely uncharted territory</li>
+                            <li>Created <strong>140 maps</strong> - the first accurate maps of the American West</li>
+                            <li>Discovered <strong>300 new species</strong> (178 plants, 122 animals)</li>
+                            <li>Made contact with <strong>dozens of Native American tribes</strong></li>
+                            <li>Proved there was <strong>NO easy water route</strong> across the continent</li>
+                            <li>Established American claims to <strong>Oregon Territory</strong></li>
+                        </ul>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">Why This Matters:</h3>
+                        <p style="line-height: 1.8;">Before this expedition, the West was a complete mystery. After it, Americans knew the land was rich with resources and could be settled. This launched <strong>Manifest Destiny</strong> - the belief that America was destined to expand from coast to coast.</p>
+                        
+                        <h3 style="color: #d4af37; margin-top: 20px;">The Complex Legacy:</h3>
+                        <p style="line-height: 1.8;">This expedition is celebrated as one of America's greatest adventures. Lewis and Clark are national heroes. But we must also remember:</p>
+                        <ul style="line-height: 1.8; margin-left: 20px;">
+                            <li>The expedition only succeeded because Native Americans helped them survive</li>
+                            <li>York remained enslaved despite his heroic contributions</li>
+                            <li>Sacagawea was never paid despite her essential role</li>
+                            <li>The westward expansion that followed destroyed Native American nations</li>
+                        </ul>
+                        
+                        <div style="background: #8b6f47; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <strong>🎓 The Full Story:</strong> The Lewis & Clark Expedition is proof that history is complicated. It was a remarkable achievement that advanced science and expanded America. But it was also built on slavery and led to the destruction of Native peoples. To understand America, we must know both sides of this story.
+                        </div>
+                    </div>
+                `,
+                quiz: {
+                    questions: [
+                        {
+                            question: "Why is the Lewis & Clark Expedition's legacy COMPLICATED?",
+                            options: [
+                                "It failed to find the Northwest Passage",
+                                "It was a great achievement but was built on slavery and led to Native American destruction",
+                                "Lewis and Clark didn't like each other",
+                                "They didn't discover enough new species"
+                            ],
+                            correct: 1,
+                            explanation: "The expedition's legacy is complicated because while it was a remarkable achievement that advanced science and American expansion, it was also built on York's enslaved labor and led directly to westward expansion that destroyed Native American nations. Understanding BOTH sides is essential to understanding American history."
+                        },
+                        {
+                            question: "What were TWO major accomplishments of the expedition?",
+                            options: [
+                                "Found the Northwest Passage and discovered gold",
+                                "Traveled 8,000 miles and created 140 maps",
+                                "Won a war against native americans and built new cities",
+                                "Defeated all Native tribes and found gold in California"
+                            ],
+                            correct: 1,
+                            explanation: "The expedition traveled over 8,000 miles across uncharted territory and created 140 accurate maps of the West. They also discovered 300 new species and established American claims to Oregon Territory."
+                        }
+                    ]
+                }
+            }
+        ];
+
+        // Render Functions
+        function render() {
+            const app = document.getElementById('app');
+            
+            switch(gameState.screen) {
+                case 'intro':
+                    app.innerHTML = renderIntro();
+                    break;
+                case 'supplies':
+                    app.innerHTML = renderSupplies();
+                    break;
+                case 'expedition':
+                    app.innerHTML = renderExpedition();
+                    break;
+                case 'gameover':
+                    app.innerHTML = renderGameOver();
+                    break;
+                case 'complete':
+                    app.innerHTML = renderComplete();
+                    break;
+            }
+        }
+
+        function renderIntro() {
+            return `
+                <div class="card">
+                    <h1>CORPS OF DISCOVERY</h1>
+                    <div style="text-align: center; font-size: 3em; margin: 20px 0;">🗺️ Lewis & Clark Expedition 🗺️</div>
+                    <p class="intro-text">
+                        On January 18, 1803, President Thomas Jefferson sent a secret message to Congress 
+                        asking for $50,000 to explore the West—all the way to the Pacific Ocean.
+                    </p>
+                    
+                    <div class="mission-box">
+                        <h2>YOUR MISSION</h2>
+                        <div class="mission-item">
+                            <span class="icon">❤️</span>
+                            <span>Stay alive (5 hearts)</span>
+                        </div>
+                        <div class="mission-item">
+                            <span class="icon">🪙</span>
+                            <span>Don't run out of funds ($50,000 = 5 gold bars)</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" onclick="startGame()">BEGIN EXPEDITION</button>
+                </div>
+            `;
+        }
+
+        function renderSupplies() {
+            const suppliesHtml = SUPPLIES.map(supply => {
+                const isSelected = gameState.supplies.includes(supply.id);
+                const isDisabled = !isSelected && gameState.supplies.length >= 4;
+                const classes = `supply-card ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}`;
+                
+                return `
+                    <div class="${classes}" onclick="${isDisabled ? '' : `toggleSupply('${supply.id}')`}">
+                        <div class="supply-icon">${supply.icon}</div>
+                        <div>${supply.name}</div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="card">
+                    <h2>JULY 6, 1803 - Harpers Ferry</h2>
+                    <p class="scenario-description">
+                        After being tutored by leading scientists, you must purchase supplies and equipment.
+                    </p>
+                    <p style="text-align: center; font-size: 1.5em; color: #d4af37; margin: 20px 0;">
+                        Choose 4 supplies (${gameState.supplies.length}/4 selected)
+                    </p>
+                    
+                    <div class="supplies-grid">
+                        ${suppliesHtml}
+                    </div>
+                    
+                    <button class="btn" onclick="startExpedition()" ${gameState.supplies.length !== 4 ? 'disabled' : ''}>
+                        START JOURNEY
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderExpedition() {
+            const scenario = SCENARIOS[gameState.currentScenario];
+            const progress = `Scenario ${gameState.currentScenario + 1}/${SCENARIOS.length}`;
+            
+            // Handle info slides (no choices)
+            if (scenario.isInfo) {
+                // If in quiz mode, render the quiz instead
+                if (gameState.quizMode) {
+                    return renderQuiz();
+                }
+                
+                // Otherwise show the info content with TAKE QUIZ button
+                const quizButton = scenario.quiz && !gameState.quizPassed
+                    ? '<button class="btn" onclick="startQuiz()" style="font-size: 1.3em; padding: 20px 40px; margin-top: 30px;">📝 TAKE QUIZ TO CONTINUE</button>'
+                    : '<button class="btn" onclick="continueToNext()">CONTINUE JOURNEY</button>';
+                
+                // Show penalty message if they got a quiz question wrong
+                const penaltyMessage = gameState.message ? `
+                    <div class="message-box" style="background-color: #8b4545; margin-bottom: 30px;">
+                        <p style="font-size: 1.4em; line-height: 1.8; font-weight: bold;">${gameState.message}</p>
+                        <p style="font-size: 1.2em; margin-top: 15px;">READ CAREFULLY this time. You cannot afford another wrong answer!</p>
+                    </div>
+                ` : '';
+                
+                return `
+                    <div class="resources-bar">
+                        <div style="display: flex; gap: 30px;">
+                            <div class="resource">
+                                <span style="font-size: 1.5em;">❤️</span>
+                                <span>${gameState.hearts}</span>
+                            </div>
+                            <div class="resource">
+                                <span style="font-size: 1.5em;">🪙</span>
+                                <span>${gameState.gold}</span>
+                            </div>
+                        </div>
+                        <div class="progress">${progress}</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="scenario-emoji">${scenario.emoji}</div>
+                        <div class="scenario-date">${scenario.date}</div>
+                        <h2>${scenario.title}</h2>
+                        <p class="scenario-description">${scenario.description}</p>
+                        
+                        ${penaltyMessage}
+                        
+                        <div class="message-box" style="text-align: left;">
+                            ${scenario.infoContent}
+                        </div>
+                        
+                        ${quizButton}
+                    </div>
+                `;
+            }
+            
+            let choicesHtml = '';
+            if (!gameState.message) {
+                choicesHtml = scenario.choices.map((choice, idx) => {
+                    const canSelect = !choice.requiresSupply || gameState.supplies.includes(choice.requiresSupply);
+                    const requiresText = choice.requiresSupply && !canSelect 
+                        ? `<div style="color: #FFB6C6; margin-top: 10px;">❌ Requires: ${SUPPLIES.find(s => s.id === choice.requiresSupply).name}</div>` 
+                        : '';
+                    const diceIcon = choice.needsDice ? ' 🎲' : '';
+                    
+                    return `
+                        <button class="choice-btn" onclick="makeChoice(${idx})" ${!canSelect ? 'disabled' : ''}>
+                            ${choice.text}${diceIcon}
+                            ${requiresText}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            let diceHtml = '';
+            if (gameState.diceRolls.length > 0 && gameState.message) {
+                const diceDisplay = gameState.diceRolls.map(roll => `<span class="dice">🎲 ${roll}</span>`).join('');
+                const total = gameState.diceRolls.reduce((a, b) => a + b, 0);
+                diceHtml = `
+                    <div class="dice-container">
+                        <div style="background: #8b6f47; padding: 30px; border-radius: 8px;">
+                            <p style="font-size: 1.5em; margin-bottom: 20px;">You rolled:</p>
+                            ${diceDisplay}
+                            <div class="dice-total">Total: ${total}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let messageHtml = '';
+            if (gameState.message) {
+                messageHtml = `
+                    <div class="message-box">${gameState.message}</div>
+                    <button class="btn" onclick="continueToNext()">CONTINUE</button>
+                `;
+            }
+
+            let didYouKnowHtml = '';
+            if (scenario.didYouKnow && !gameState.message) {
+                didYouKnowHtml = `
+                    <div style="background: #8b6f47; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #d4af37;">
+                        <strong style="color: #d4af37;">📖 Did You Know?</strong><br>
+                        <span style="margin-top: 10px; display: block;">${scenario.didYouKnow}</span>
+                    </div>
+                `;
+            }
+
+            const suppliesList = gameState.supplies.map(id => {
+                const supply = SUPPLIES.find(s => s.id === id);
+                return `<span class="supply-tag">${supply.name}</span>`;
+            }).join('');
+
+            return `
+                <div class="resources-bar">
+                    <div style="display: flex; gap: 30px;">
+                        <div class="resource">
+                            <span style="font-size: 1.5em;">❤️</span>
+                            <span>${gameState.hearts}</span>
+                        </div>
+                        <div class="resource">
+                            <span style="font-size: 1.5em;">🪙</span>
+                            <span>${gameState.gold}</span>
+                        </div>
+                    </div>
+                    <div class="progress">${progress}</div>
+                </div>
+                
+                <div class="card">
+                    <div class="scenario-emoji">${scenario.emoji}</div>
+                    <div class="scenario-date">${scenario.date}</div>
+                    <h2>${scenario.title}</h2>
+                    <p class="scenario-description">${scenario.description}</p>
+                    
+                    ${didYouKnowHtml}
+                    ${diceHtml}
+                    ${messageHtml}
+                    
+                    <div class="choices">
+                        ${choicesHtml}
+                    </div>
+                    
+                    <div class="supplies-reference">
+                        <p style="color: #d4af37; margin-bottom: 10px;">Your Supplies:</p>
+                        <div class="supplies-list">${suppliesList}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGameOver() {
+            const reason = gameState.gameOverReason;
+            
+            // Special handling for quiz failure
+            if (reason === 'quiz') {
+                const scenario = SCENARIOS[gameState.currentScenario];
+                return `
+                    <div class="card">
+                        <div style="text-align: center; font-size: 5em; margin: 20px 0;">❌</div>
+                        <h1 style="color: #ff6b6b;">INCORRECT ANSWER</h1>
+                        <h2 style="color: #ff6b6b;">YOU MUST START OVER</h2>
+                        
+                        <div class="message-box" style="background-color: #8b4545;">
+                            <p style="font-size: 1.4em; line-height: 1.8; font-weight: bold;">You answered the quiz question incorrectly.</p>
+                            <p style="font-size: 1.2em; line-height: 1.6; margin-top: 20px;">This game is designed to ensure you actually LEARN the history of the Lewis & Clark Expedition - not just click through.</p>
+                            <p style="font-size: 1.2em; line-height: 1.6; margin-top: 15px;">You must restart from the beginning and READ CAREFULLY this time. By the end, you should be able to explain this expedition to anyone.</p>
+                        </div>
+                        
+                        <div class="mission-box" style="margin-top: 30px;">
+                            <h2 style="color: #d4af37; margin-bottom: 20px;">What You Need to Know:</h2>
+                            <p style="line-height: 1.8; font-size: 1.1em;">Every American should understand:</p>
+                            <ul style="text-align: left; line-height: 1.8; margin-left: 40px;">
+                                <li><strong>WHY</strong> the expedition happened (Louisiana Purchase)</li>
+                                <li><strong>WHO</strong> the key people were (York, Sacagawea, Lewis & Clark)</li>
+                                <li><strong>WHAT</strong> they discovered (300 species, 140 maps)</li>
+                                <li><strong>HOW</strong> Native Americans saved them multiple times</li>
+                                <li><strong>THE IMPACT</strong> on Native peoples (tragic consequences)</li>
+                                <li><strong>THE LEGACY</strong> (complicated - both achievement and injustice)</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn" onclick="resetGame()" style="margin-top: 30px; font-size: 1.2em;">START OVER AND PAY ATTENTION</button>
+                    </div>
+                `;
+            }
+            
+            // Original game over for hearts/gold
+            const emoji = reason === 'hearts' ? '💀' : '💸';
+            const title = reason === 'hearts' ? 'EXPEDITION FAILED - ALL MEMBERS PERISHED' : 'EXPEDITION FAILED - OUT OF FUNDS';
+            const message = reason === 'hearts' 
+                ? 'Your entire party has died. Without enough members to continue, the expedition has ended in tragedy. President Jefferson will be devastated.'
+                : 'You have run out of money and supplies. Without funds, you cannot continue the expedition. Your party must turn back in defeat.';
+            
+            const scenarioReached = `You made it through ${gameState.currentScenario + 1} out of ${SCENARIOS.length} scenarios.`;
+            
+            const logHtml = gameState.log.map(entry => `
+                <div class="log-entry">
+                    <div class="log-title">${entry.scenario}</div>
+                    <div style="font-size: 0.9em;">Choice: ${entry.choice}</div>
+                    <div class="${entry.success ? 'log-success' : 'log-failure'}" style="font-size: 0.9em;">
+                        ${entry.result}
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="card">
+                    <div style="text-align: center; font-size: 5em; margin: 20px 0;">${emoji}</div>
+                    <h1 style="color: #ff6b6b;">GAME OVER</h1>
+                    <h2 style="color: #ff6b6b;">${title}</h2>
+                    
+                    <div class="message-box" style="background-color: #8b4545;">
+                        <p style="font-size: 1.3em; line-height: 1.6;">${message}</p>
+                        <p style="font-size: 1.2em; margin-top: 20px; color: #d4af37;">${scenarioReached}</p>
+                    </div>
+                    
+                    <div class="final-results">
+                        <div class="result-card">
+                            <div style="font-size: 2em;">❤️</div>
+                            <div class="result-value" style="color: ${gameState.hearts <= 0 ? '#ff6b6b' : '#d4af37'};">${gameState.hearts}</div>
+                            <div>Hearts Remaining</div>
+                        </div>
+                        <div class="result-card">
+                            <div style="font-size: 2em;">🪙</div>
+                            <div class="result-value" style="color: ${gameState.gold <= 0 ? '#ff6b6b' : '#d4af37'};">${gameState.gold}</div>
+                            <div>Gold Remaining</div>
+                        </div>
+                    </div>
+                    
+                    <div class="log-container">
+                        <h2 style="margin-bottom: 20px;">What Went Wrong - Journey Log</h2>
+                        ${logHtml}
+                    </div>
+                    
+                    <div class="mission-box">
+                        <h2 style="margin-bottom: 20px;">Reflection Questions</h2>
+                        <ol class="reflection-list">
+                            <li>What decision ultimately led to the expedition's failure?</li>
+                            <li>How could better preparation have changed the outcome?</li>
+                            <li>What supplies or choices would you change if you tried again?</li>
+                            <li>What does this teach you about the real risks Lewis & Clark faced?</li>
+                        </ol>
+                    </div>
+                    
+                    <button class="btn" onclick="resetGame()">TRY AGAIN</button>
+                </div>
+            `;
+        }
+
+        function renderComplete() {
+            const survived = gameState.hearts > 0;
+            const hasGold = gameState.gold > 0;
+            const success = survived && hasGold;
+
+            const emoji = success ? '🎉' : survived ? '😰' : '💀';
+            const title = success ? 'EXPEDITION SUCCESS!' : survived ? 'YOU SURVIVED... BARELY' : 'EXPEDITION FAILED';
+
+            const logHtml = gameState.log.map(entry => `
+                <div class="log-entry">
+                    <div class="log-title">${entry.scenario}</div>
+                    <div style="font-size: 0.9em;">Choice: ${entry.choice}</div>
+                    <div class="${entry.success ? 'log-success' : 'log-failure'}" style="font-size: 0.9em;">
+                        ${entry.result}
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="card">
+                    <h1>SEPTEMBER 23, 1806</h1>
+                    <div style="text-align: center; font-size: 5em; margin: 20px 0;">${emoji}</div>
+                    <h2>${title}</h2>
+                    
+                    <div class="final-results">
+                        <div class="result-card">
+                            <div style="font-size: 2em;">❤️</div>
+                            <div class="result-value">${gameState.hearts}</div>
+                            <div>Hearts Remaining</div>
+                        </div>
+                        <div class="result-card">
+                            <div style="font-size: 2em;">🪙</div>
+                            <div class="result-value">$${gameState.gold * 10},000</div>
+                            <div>Funds Remaining</div>
+                        </div>
+                    </div>
+                    
+                    <div class="log-container">
+                        <h2 style="margin-bottom: 20px;">Journey Log</h2>
+                        ${logHtml}
+                    </div>
+                    
+                    <div class="mission-box">
+                        <h2 style="margin-bottom: 20px;">Reflection Questions</h2>
+                        <ol class="reflection-list">
+                            <li>What decisions did you make that helped you succeed?</li>
+                            <li>What decisions would you change if you could do it again?</li>
+                            <li>How important was preparation (choosing supplies)?</li>
+                            <li>What did you learn about the challenges Lewis & Clark faced?</li>
+                            <li>How did relationships with Native Americans affect the expedition?</li>
+                        </ol>
+                    </div>
+                    
+                    <button class="btn" onclick="resetGame()">PLAY AGAIN</button>
+                </div>
+            `;
+        }
+
+        // Game Logic
+        function startGame() {
+            gameState.screen = 'supplies';
+            render();
+        }
+
+        function toggleSupply(supplyId) {
+            if (gameState.supplies.includes(supplyId)) {
+                gameState.supplies = gameState.supplies.filter(id => id !== supplyId);
+            } else if (gameState.supplies.length < 4) {
+                gameState.supplies.push(supplyId);
+            }
+            render();
+        }
+
+        function startExpedition() {
+            gameState.screen = 'expedition';
+            render();
+        }
+
+        function rollDice(count) {
+            const rolls = [];
+            for (let i = 0; i < count; i++) {
+                rolls.push(Math.floor(Math.random() * 6) + 1);
+            }
+            return rolls;
+        }
+
+        function makeChoice(choiceIndex) {
+            const scenario = SCENARIOS[gameState.currentScenario];
+            const choice = scenario.choices[choiceIndex];
+            
+            // Roll dice if needed (fresh random roll each time)
+            if (choice.needsDice) {
+                gameState.diceRolls = rollDice(choice.needsDice);
+            }
+
+            const roll = gameState.diceRolls.reduce((a, b) => a + b, 0);
+            const result = choice.action(gameState, roll);
+            
+            gameState.message = result.message;
+            gameState.gold = Math.max(0, gameState.gold);
+            gameState.hearts = Math.max(0, gameState.hearts);
+
+            gameState.log.push({
+                scenario: scenario.title,
+                choice: choice.text,
+                result: result.message,
+                success: result.success
+            });
+
+            render();
+        }
+
+        function continueToNext() {
+    // Check for game over conditions
+    if (gameState.hearts <= 0) {
+        gameState.screen = 'gameover';
+        gameState.gameOverReason = 'hearts';
+        render();
+        return;
+    }
+    
+    if (gameState.gold <= 0) {
+        gameState.screen = 'gameover';
+        gameState.gameOverReason = 'gold';
+        render();
+        return;
+    }
+    
+    if (gameState.currentScenario < SCENARIOS.length - 1) {
+        gameState.currentScenario++;
+        gameState.message = '';
+        gameState.diceRolls = [];
+        gameState.quizPassed = false;
+        gameState.quizMode = false;
+        gameState.quizAnswers = [];
+        gameState.quizMessage = '';  // ADD THIS LINE
+        render();
+    } else {
+        gameState.screen = 'complete';
+        render();
+    }
+}
+
+        function startQuiz() {
+            gameState.quizMode = true;
+            gameState.quizMessage = '';
+            // Only initialize quizAnswers if it's empty (first time taking quiz)
+            if (gameState.quizAnswers.length === 0) {
+                gameState.quizAnswers = [];
+            }
+            render();
+        }
+
+        function renderQuiz() {
+    const scenario = SCENARIOS[gameState.currentScenario];
+    const quiz = scenario.quiz;
+    const currentQuestionIndex = gameState.quizAnswers.length;
+    const totalQuestions = quiz.questions.length;
+    const progress = `Quiz Question ${currentQuestionIndex + 1}/${totalQuestions}`;
+    
+    // If all questions answered correctly, show completion
+    if (currentQuestionIndex >= totalQuestions) {
+        return `
+            <div class="card">
+                <div style="text-align: center; font-size: 5em; margin: 20px 0;">✅</div>
+                <h1 style="color: #4a7c4e;">QUIZ PASSED!</h1>
+                <div class="message-box" style="background-color: #4a7c4e;">
+                    <p style="font-size: 1.4em; line-height: 1.8;">Excellent work! You answered all ${totalQuestions} questions correctly.</p>
+                    <p style="font-size: 1.2em; margin-top: 15px;">You've proven you understand this important part of the Lewis & Clark story.</p>
+                </div>
+                <button class="btn" onclick="passQuizAndContinue()" style="font-size: 1.2em; padding: 20px 40px; margin-top: 30px;">CONTINUE JOURNEY</button>
+            </div>
+        `;
+    }
+    
+    const currentQuestion = quiz.questions[currentQuestionIndex];
+    
+    // Show quiz error message if there is one
+    const quizMessageHtml = gameState.quizMessage ? `
+        <div class="message-box" style="background-color: #8b4545; margin-bottom: 20px;">
+            <p style="font-size: 1.3em; line-height: 1.6;">${gameState.quizMessage}</p>
+        </div>
+    ` : '';
+    
+    return `
+        <div class="resources-bar">
+            <div style="display: flex; gap: 30px;">
+                <div class="resource">
+                    <span style="font-size: 1.5em;">❤️</span>
+                    <span>${gameState.hearts}</span>
+                </div>
+                <div class="resource">
+                    <span style="font-size: 1.5em;">🪙</span>
+                    <span>${gameState.gold}</span>
+                </div>
+            </div>
+            <div class="progress">${progress}</div>
+        </div>
+        
+        <div class="card">
+            <div style="text-align: center; font-size: 3em; margin: 20px 0;">📝</div>
+            <h2 style="color: #d4af37;">Knowledge Check</h2>
+            <p style="font-size: 1.1em; margin-bottom: 10px; color: #d4af37;">Question ${currentQuestionIndex + 1} of ${totalQuestions}</p>
+            
+            ${quizMessageHtml}
+            
+            <div class="message-box" style="background-color: #8b6f47; text-align: left;">
+                <p style="font-size: 1.3em; line-height: 1.8; font-weight: bold;">${currentQuestion.question}</p>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                ${currentQuestion.options.map((option, idx) => `
+                    <button 
+                        class="choice-btn" 
+                        onclick="answerQuiz(${idx})"
+                        style="margin: 10px 0;">
+                        ${option}
+                    </button>
+                `).join('')}
+            </div>
+            
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <div class="message-box" style="background-color: #8b4545; flex: 1;">
+                    <p style="line-height: 1.6;"><strong>⚠️ WARNING:</strong> Wrong answer = LOSE 2 HEARTS! Read carefully!</p>
+                </div>
+                <button 
+                    class="btn" 
+                    onclick="exitQuizAndGoBack()"
+                    style="font-size: 1em; padding: 15px 25px; background-color: #2c5d8a;"
+                >
+                    📚 BACK TO READING (KEEP PROGRESS)
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+                        function answerQuiz(answerIndex) {
+    const scenario = SCENARIOS[gameState.currentScenario];
+    const currentQuestionIndex = gameState.quizAnswers.length;
+    const currentQuestion = scenario.quiz.questions[currentQuestionIndex];
+    const isCorrect = answerIndex === currentQuestion.correct;
+    
+    if (!isCorrect) {
+        // Penalty for wrong answer - lose 2 hearts!
+        gameState.hearts -= 2;  // Lose 2 hearts!
+        gameState.quizMessage = `❌ WRONG ANSWER! You lost 2 hearts. Try again!`;
+        
+        // Check if this penalty killed them
+        if (gameState.hearts <= 0) {
+            gameState.screen = 'gameover';
+            gameState.gameOverReason = 'hearts';
+        }
+        
+        render();
+    } else {
+        // Correct answer - save it and move to next question
+        gameState.quizAnswers.push(answerIndex);
+        gameState.quizMessage = ''; // Clear any wrong answer message
+        render();
+    }
+}
+
+        function passQuizAndContinue() {
+    gameState.quizPassed = true;
+    gameState.quizMode = false;
+    gameState.quizAnswers = [];
+    gameState.quizMessage = '';  // Clear quiz message
+    continueToNext();
+}
+
+        function retakeQuiz() {
+            // This function is no longer used since wrong = game over
+            // But keeping it in case needed
+            gameState.quizMode = false;
+            gameState.quizAnswers = [];
+            render();
+        }
+function exitQuizAndGoBack() {
+    gameState.quizMode = false;  // Exit quiz mode (go back to reading)
+    gameState.message = '';      // Clear any wrong answer message
+    gameState.quizMessage = '';  // Clear any quiz message
+    // DO NOT reset quizAnswers - keep their progress!
+    render();  // This will take them back to the info slide
+}
+        function resetGame() {
+    gameState = {
+        screen: 'intro',
+        gold: 5,
+        hearts: 5,
+        supplies: [],
+        currentScenario: 0,
+        diceRolls: [],
+        message: '',
+        log: [],
+        gameOverReason: null,
+        quizPassed: false,
+        quizMode: false,
+        quizAnswers: [],
+        quizMessage: ''  // ADD THIS LINE
+    };
+    render();
+}
+
+        // Initialize
+        render();
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
+    
+  </body>
+  
+</html>
